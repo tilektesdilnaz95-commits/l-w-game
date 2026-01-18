@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Закон или Хаос</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #00FFFF;
+  color: purple;
+  font-family: Arial;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#game {
+  text-align: center;
+  outline: none;
+}
+#card { font-size: 26px; margin: 30px; }
+#score { font-size: 40px; }
+button {
+  padding: 30px 20px;
+  font-size: 28px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="game" tabindex="0">
+  <h1>🎮 Закон или Хаос</h1>
+  <p>⬅ Нарушение | ➡ Закон | ⬆ Право | ⬇ Обязанность</p>
+  <button onclick="startGame()">НАЧАТЬ ИГРУ</button>
+  <div id="card"></div>
+  <div id="score">Очки: 0</div>
+</div>
+
+<script>
+const questions = [
+  {text:"Переходить дорогу на красный свет", answer:"violation"},
+  {text:"Право на образование", answer:"right"},
+  {text:"Соблюдать закон", answer:"duty"},
+  {text:"Уважать других людей", answer:"duty"},
+  {text:"Портить школьное имущество", answer:"violation"}
+];
+
+let score = 0;
+let q = 0;
+
+function startGame() {
+  document.querySelector("button").style.display = "none";
+  show();
+  document.getElementById("game").focus();
+}
+
+function show() {
+  document.getElementById("card").innerText = questions[q].text;
+}
+
+document.getElementById("game").addEventListener("keydown", e => {
+  const map = {
+    ArrowLeft:"violation",
+    ArrowRight:"law",
+    ArrowUp:"right",
+    ArrowDown:"duty"
+  };
+
+  if (map[e.key]) {
+    if (map[e.key] === questions[q].answer) {
+      score++;
+      alert("✅ Верно!");
+    } else {
+      alert("❌ Неверно");
+    }
+    q = (q + 1) % questions.length;
+    document.getElementById("score").innerText = "Очки: " + score;
+    show();
+  }
+});
+</script>
+
+</body>
+</html>
